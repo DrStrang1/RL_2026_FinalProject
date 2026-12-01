@@ -1,0 +1,71 @@
+name: course_rpent_progress
+adapter: rpent_libero
+tasks: tasks.jsonl
+group_size: 2
+episodes_parallel: 1
+proxy_port: '18271'
+model:
+  url: http://127.0.0.1:18171
+  serve_cmd: CUDA_VISIBLE_DEVICES=0 $PLANNER_ENV/bin/vllm serve {weights} --served-model-name
+    {weights} --host 127.0.0.1 --port 18171 --tensor-parallel-size 1 --max-model-len
+    65536 --max-num-seqs 1 --enforce-eager --gdn-prefill-backend triton --gpu-memory-utilization 0.62 --limit-mm-per-prompt.video
+    0 --limit-mm-per-prompt.image 16 --enable-prefix-caching --enable-auto-tool-choice
+    --generation-config auto --tool-call-parser qwen3_coder --reasoning-parser qwen3
+  ready_timeout_s: 1800
+services:
+- name: pi05
+  cmd: env PYTHONPATH=$RPENT_DIR:$RPENT_RLINF_ROOT TORCH_COMPILE_DISABLE=1 TORCHDYNAMO_DISABLE=1
+    PI05_CHECKPOINT_PATH=$PI05_CHECKPOINT $RPENT_ENV/bin/python -m rpent.robots.components.pi05_vla_server
+    --transport http --host 127.0.0.1 --port 18371 --cuda-device 0
+  ready_timeout_s: 900
+- name: sam3
+  cmd: env PYTHONPATH=$RPENT_DIR:$RPENT_RLINF_ROOT TORCH_COMPILE_DISABLE=1 TORCHDYNAMO_DISABLE=1
+    SAM3_CHECKPOINT_PATH=$SAM3_CHECKPOINT $SAM3_ENV/bin/python -m rpent.robots.components.sam3_server
+    --transport http --host 127.0.0.1 --port 18471 --cuda-device 0
+  ready_timeout_s: 900
+episode:
+  dir: local/{suite}/task_{task:02d}/seed_{init_id:03d}/attempt_{attempt:02d}
+  cwd: /mnt/afs/260010023/projects/rl-final-progress/src/RPent
+  timeout_s: 1260
+  env:
+    MUJOCO_GL: osmesa
+    PYOPENGL_PLATFORM: osmesa
+    OPENAI_API_KEY: EMPTY
+    LIBGL_ALWAYS_SOFTWARE: '1'
+    GALLIUM_DRIVER: llvmpipe
+    PYTHONPATH: /mnt/afs/260010023/projects/rl-final-progress/envs/rpent-api-overlay:/mnt/afs/260010023/projects/rl-final-progress/src/RPent:/mnt/afs/260010023/projects/rl-final-progress/src/rlinf-runtime
+    LD_LIBRARY_PATH: /mnt/afs/260010023/local/osmesa-focal-21.2.6/usr/lib/x86_64-linux-gnu:/mnt/afs/260010023/conda/envs/zetta_rsi_libero_pro/lib
+  cmd: $RPENT_ENV/bin/python -m rpent.cli.main --robot libero --libero-type pro --suite
+    {suite} --task {task} --seed {init_id} --output-dir {episode_dir} --cuda-device
+    0 --base-url {model_url} --vla-endpoint http://127.0.0.1:18371 --sam3-endpoint
+    http://127.0.0.1:18471 --planner api --model openai-chat:{weights} --knowledge-profile
+    proven --no-send-back-thinking --reasoning-effort low --max-turns 12 --max-tokens
+    3072 --planner-timeout-s 1080 --temperature 1.0 --top-p 1.0 --presence-penalty
+    0.0 --generation-seed $((({round} + 1) * 100000 + {attempt}))
+eval:
+  direct: true
+  cmd: $RPENT_ENV/bin/python -m rpent.cli.main --robot libero --libero-type pro --suite
+    {suite} --task {task} --seed {init_id} --output-dir {episode_dir} --cuda-device
+    0 --base-url {model_url} --vla-endpoint http://127.0.0.1:18371 --sam3-endpoint
+    http://127.0.0.1:18471 --planner api --model openai-chat:{weights} --knowledge-profile
+    proven --no-send-back-thinking --reasoning-effort low --max-turns 12 --max-tokens
+    3072 --planner-timeout-s 1080 --temperature 1.0 --top-p 0.95 --top-k 20 --presence-penalty
+    1.5 --generation-seed 3407
+build:
+  turns_per_episode: 2
+  args:
+  - --max-output-tokens
+  - '20000'
+  - --max-total-tokens
+  - '160000'
+  - --drop-post-success
+  - --reward-mode
+  - progress
+  - --progress-weight
+  - '0.2'
+train:
+  cwd: /mnt/afs/260010023/projects/rl-final-progress/src/AgenticRoboRL
+  cmd: env CXX=/mnt/afs/260010023/conda/envs/zetta_rsi/bin/x86_64-conda-linux-gnu-g++ $TRAIN_ENV/bin/torchrun --standalone --nproc_per_node 1 rl/train_rl.py --samples
+    {samples} --model_path {weights0} --ref_files {weights0} --previous-policy {weights}
+    --output_dir {new_weights} --lora-rank 8 --gpus_per_node 1 --global_batch 8 --max_steps
+    1 --lr 0.0002 --ce_chunk 256 --dataloader_workers 0

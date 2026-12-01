@@ -1,0 +1,95 @@
+{
+ "task_ids": [
+  "libero_spatial_task/0",
+  "libero_spatial_task/1",
+  "libero_spatial_task/2",
+  "libero_spatial_task/6"
+ ],
+ "training_episodes": 16,
+ "optimizer_steps": 3,
+ "updated_this_run": true,
+ "rounds": [
+  {
+   "weights": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-1/weights",
+   "groups": {
+    "trained": 4
+   },
+   "samples": 16,
+   "optimizer_steps": 2,
+   "grad_norms": [
+    0.06932881474494934,
+    0.030495712533593178
+   ]
+  },
+  {
+   "weights": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-2/weights",
+   "groups": {
+    "zero_advantage": 3,
+    "trained": 1
+   },
+   "samples": 4,
+   "optimizer_steps": 1,
+   "grad_norms": [
+    0.009923257865011692
+   ]
+  }
+ ],
+ "weights": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-2/weights",
+ "validation": {
+  "valid": 4,
+  "successes": 1,
+  "lifted": 2,
+  "over_plate": 2,
+  "failed_after_progress": 1,
+  "unsolved_at_turn_limit": 2,
+  "budget_errors": 1,
+  "mean_planner_calls": 14.2,
+  "mean_seconds": 577.6,
+  "rows": [
+   {
+    "init": 46,
+    "attempt": 0,
+    "success": 0,
+    "milestones": 0,
+    "calls": 9,
+    "seconds": 619.93,
+    "error": "UnexpectedModelBehavior: Model token limit (4096) exceeded before any response was generated. Increase the `max_tokens` model setting, or simplify the prompt to result in a shorter response that will fit within the limit.",
+    "transcript": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/validation/eps/local/libero_spatial_task/task_00/seed_046/attempt_00/transcript_spatial_task_t0_s46.json",
+    "task": "libero_spatial_task/0"
+   },
+   {
+    "init": 46,
+    "attempt": 0,
+    "success": 0,
+    "milestones": 2,
+    "calls": 16,
+    "seconds": 526.07,
+    "error": null,
+    "transcript": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/validation/eps/local/libero_spatial_task/task_01/seed_046/attempt_00/transcript_spatial_task_t1_s46.json",
+    "task": "libero_spatial_task/1"
+   },
+   {
+    "init": 46,
+    "attempt": 0,
+    "success": 0,
+    "milestones": 0,
+    "calls": 16,
+    "seconds": 620.75,
+    "error": null,
+    "transcript": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/validation/eps/local/libero_spatial_task/task_02/seed_046/attempt_00/transcript_spatial_task_t2_s46.json",
+    "task": "libero_spatial_task/2"
+   },
+   {
+    "init": 46,
+    "attempt": 0,
+    "success": 1,
+    "milestones": 2,
+    "calls": 16,
+    "seconds": 543.57,
+    "error": null,
+    "transcript": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/validation/eps/local/libero_spatial_task/task_06/seed_046/attempt_00/transcript_spatial_task_t6_s46.json",
+    "task": "libero_spatial_task/6"
+   }
+  ]
+ }
+}

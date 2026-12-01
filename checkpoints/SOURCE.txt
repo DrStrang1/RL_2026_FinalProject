@@ -1,0 +1,8 @@
+Repository: ciciciciliu/AgenticRoboRL-Qwen3.5-9B
+Revision: d2afc0eece65fab27d2f08d062de9c71ef342fc3
+Upstream subdirectory: sft
+Checkpoint: RPent SFT step 563
+Download host: hf-mirror.com
+Verified model.safetensors bytes: 18819722392
+Verified model.safetensors SHA-256: faa22c4a73a6a236825d2ad262f20de454a2b6686ac6df6192c7c9a10d783620
+Ancillary files: all 10 matched the official Git blob IDs or LFS SHA-256.

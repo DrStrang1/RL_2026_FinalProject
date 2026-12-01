@@ -1,0 +1,24 @@
+{
+ "gpu_count": 2,
+ "tasks": [
+  0,
+  1,
+  2,
+  6
+ ],
+ "train_init": [
+  13,
+  14
+ ],
+ "validation_init": 46,
+ "attempts_per_group": 2,
+ "starting_weights": "/mnt/afs/260010023/projects/rl-final-progress/runs/reward-mini-20261128-v1/progress/weights",
+ "sft": "/mnt/afs/260010023/projects/rl-final-progress/checkpoints/sft-step563",
+ "sha256": {
+  "experiment.py": "9220100f58d04eba91c98ba30fc6922ff0f7e72ca3579c8f6d466f9993b7f0dd",
+  "train_lora.py": "c5456c2881919394836320351df99a33c4dc7b2ec3bdfda1920181b4dde7545d",
+  "distributed_lora.py": "f9eb328539fa06cf035edc60297d607a73fa1861edd102c87dd2d00d5e90ed8d",
+  "reward_experiment.py": "e3670dd2e84c1595f11d0284175b65611a33389eb8c2d1f556a805f63b028307",
+  "progress.yaml": "2084c8b0de7254c68acd0a877a10fe3c7bbdb2601e3cb193fb0bb7dbdf81e366"
+ }
+}

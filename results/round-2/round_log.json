@@ -1,0 +1,59 @@
+{
+  "world_size": 2,
+  "samples": 4,
+  "steps": 1,
+  "gate_b": {
+    "samples": 4,
+    "gate_a_bad": 0,
+    "tokens": 6390,
+    "mean_abs_dlogp": 0.011445516133345723,
+    "p99_abs_dlogp": 0.12384605407714844,
+    "max_abs_dlogp": 0.41310787200927734,
+    "frac_ratio_outside_0.8_1.25": 0.0017214397496087637,
+    "prepass_s": 39.6
+  },
+  "history": [
+    {
+      "step": 1,
+      "loss": -0.000128,
+      "entropy": 0.5089,
+      "grad_norm": 0.009923257865011692,
+      "clipfrac": 0.0,
+      "approx_kl": 0.0,
+      "ratio_mean": 1.0,
+      "tis_mean": 0.9999,
+      "weight_sum": 2.0,
+      "denominator": 2.0,
+      "step_s": 65.5
+    }
+  ],
+  "args": {
+    "samples": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-2/build/samples.jsonl",
+    "model_path": "/mnt/afs/260010023/projects/rl-final-progress/checkpoints/sft-step563",
+    "resume": null,
+    "output_dir": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-2/weights",
+    "ref_files": "/mnt/afs/260010023/projects/rl-final-progress/checkpoints/sft-step563",
+    "mirror_dir": null,
+    "lr": 0.0002,
+    "global_batch": 8,
+    "gpus_per_node": 2,
+    "lora_rank": 8,
+    "previous_policy": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-1/weights",
+    "eps_low": 0.2,
+    "eps_high": 0.28,
+    "dual_clip": 3.0,
+    "tis_cap": 2.0,
+    "max_steps": -1,
+    "no_save": false,
+    "dataloader_workers": 0,
+    "mid_every": 0,
+    "mid_dir": null,
+    "mid_mirror": null,
+    "mid_resume": null,
+    "stop_after_step": 0,
+    "plan": "stride",
+    "tail_batch": "own",
+    "ce_chunk": 256
+  },
+  "normalization": "sum"
+}

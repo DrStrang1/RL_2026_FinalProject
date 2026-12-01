@@ -1,0 +1,298 @@
+{
+ "policy_version": "v001",
+ "mode": "rloo",
+ "round_seed": 2,
+ "reward_mode": "progress",
+ "progress_weight": 0.2,
+ "episodes": 8,
+ "duplicate_transcripts_dropped": 0,
+ "status": {
+  "valid": 8
+ },
+ "valid_outcomes": {
+  "failed_agent": 1,
+  "failed_finished": 6,
+  "solved": 1
+ },
+ "success_rate_valid": 0.125,
+ "groups": 4,
+ "groups_used": {
+  "trained": 4
+ },
+ "trained_episodes": 8,
+ "samples": 16,
+ "episode_elapsed_s": [
+  203.9,
+  360.0,
+  478.6,
+  502.3,
+  522.1,
+  597.3,
+  696.5,
+  723.8
+ ],
+ "by_outcome": {
+  "solved": {
+   "episodes": 1,
+   "turns_used": 16.0,
+   "elapsed_s": 696.5,
+   "n_calls": 25.0,
+   "n_back_project": 13.0,
+   "n_move_to": 5.0,
+   "longest_same_call_run": 10.0
+  },
+  "failed": {
+   "episodes": 7,
+   "turns_used": 14.14,
+   "elapsed_s": 484.0,
+   "n_calls": 19.71,
+   "n_back_project": 10.71,
+   "n_move_to": 3.71,
+   "longest_same_call_run": 6.43
+  }
+ },
+ "max_output_tokens": 20000,
+ "max_total_tokens": 160000,
+ "drop_post_success": true,
+ "post_success_excluded": {
+  "episodes": 1,
+  "turns": 2,
+  "finish_turns_kept": 0,
+  "unaligned_solved_episodes": [],
+  "by_episode": {
+   "libero_spatial_task/t6/s13/a1": {
+    "success_turn": 13,
+    "excluded": [
+     14,
+     15
+    ],
+    "finish_kept": []
+   }
+  }
+ },
+ "long_turns_excluded": {
+  "episodes": 0,
+  "turns": 0,
+  "by_episode": {}
+ },
+ "group_table": [
+  {
+   "group": [
+    "libero_spatial_task",
+    0,
+    13
+   ],
+   "n": 2,
+   "found": 2,
+   "valid": 2,
+   "solved": 0,
+   "used": "trained"
+  },
+  {
+   "group": [
+    "libero_spatial_task",
+    1,
+    13
+   ],
+   "n": 2,
+   "found": 2,
+   "valid": 2,
+   "solved": 0,
+   "used": "trained"
+  },
+  {
+   "group": [
+    "libero_spatial_task",
+    2,
+    13
+   ],
+   "n": 2,
+   "found": 2,
+   "valid": 2,
+   "solved": 0,
+   "used": "trained"
+  },
+  {
+   "group": [
+    "libero_spatial_task",
+    6,
+    13
+   ],
+   "n": 2,
+   "found": 2,
+   "valid": 2,
+   "solved": 1,
+   "used": "trained"
+  }
+ ],
+ "episode_table": [
+  {
+   "suite": "libero_spatial_task",
+   "task": 0,
+   "seed": 13,
+   "attempt": 0,
+   "status": "valid",
+   "reward": 0.0,
+   "failure_kind": "agent",
+   "turns_used": 3,
+   "requests": null,
+   "n_records": 3,
+   "elapsed_s": 203.9,
+   "advantage": -0.1,
+   "n_calls": 6,
+   "n_back_project": 5,
+   "n_move_to": 0,
+   "longest_same_call_run": 5,
+   "reward_terminal": 0.0,
+   "progress_steps_completed": 0,
+   "progress_steps_total": 2
+  },
+  {
+   "suite": "libero_spatial_task",
+   "task": 0,
+   "seed": 13,
+   "attempt": 1,
+   "status": "valid",
+   "reward": 0.1,
+   "failure_kind": null,
+   "turns_used": 16,
+   "requests": 16,
+   "n_records": 16,
+   "elapsed_s": 502.3,
+   "advantage": 0.1,
+   "n_calls": 23,
+   "n_back_project": 15,
+   "n_move_to": 2,
+   "longest_same_call_run": 5,
+   "reward_terminal": 0.0,
+   "progress_steps_completed": 1,
+   "progress_steps_total": 2
+  },
+  {
+   "suite": "libero_spatial_task",
+   "task": 1,
+   "seed": 13,
+   "attempt": 0,
+   "status": "valid",
+   "reward": 0.1,
+   "failure_kind": null,
+   "turns_used": 16,
+   "requests": 16,
+   "n_records": 16,
+   "elapsed_s": 522.1,
+   "advantage": 0.1,
+   "n_calls": 23,
+   "n_back_project": 10,
+   "n_move_to": 7,
+   "longest_same_call_run": 8,
+   "reward_terminal": 0.0,
+   "progress_steps_completed": 1,
+   "progress_steps_total": 2
+  },
+  {
+   "suite": "libero_spatial_task",
+   "task": 1,
+   "seed": 13,
+   "attempt": 1,
+   "status": "valid",
+   "reward": 0.0,
+   "failure_kind": null,
+   "turns_used": 16,
+   "requests": 16,
+   "n_records": 16,
+   "elapsed_s": 723.8,
+   "advantage": -0.1,
+   "n_calls": 16,
+   "n_back_project": 7,
+   "n_move_to": 3,
+   "longest_same_call_run": 5,
+   "reward_terminal": 0.0,
+   "progress_steps_completed": 0,
+   "progress_steps_total": 2
+  },
+  {
+   "suite": "libero_spatial_task",
+   "task": 2,
+   "seed": 13,
+   "attempt": 0,
+   "status": "valid",
+   "reward": 0.1,
+   "failure_kind": null,
+   "turns_used": 16,
+   "requests": 16,
+   "n_records": 16,
+   "elapsed_s": 478.6,
+   "advantage": -0.1,
+   "n_calls": 26,
+   "n_back_project": 15,
+   "n_move_to": 7,
+   "longest_same_call_run": 10,
+   "reward_terminal": 0.0,
+   "progress_steps_completed": 1,
+   "progress_steps_total": 2
+  },
+  {
+   "suite": "libero_spatial_task",
+   "task": 2,
+   "seed": 13,
+   "attempt": 1,
+   "status": "valid",
+   "reward": 0.2,
+   "failure_kind": null,
+   "turns_used": 16,
+   "requests": 16,
+   "n_records": 16,
+   "elapsed_s": 597.3,
+   "advantage": 0.1,
+   "n_calls": 26,
+   "n_back_project": 14,
+   "n_move_to": 5,
+   "longest_same_call_run": 6,
+   "reward_terminal": 0.0,
+   "progress_steps_completed": 2,
+   "progress_steps_total": 2
+  },
+  {
+   "suite": "libero_spatial_task",
+   "task": 6,
+   "seed": 13,
+   "attempt": 0,
+   "status": "valid",
+   "reward": 0.1,
+   "failure_kind": null,
+   "turns_used": 16,
+   "requests": 16,
+   "n_records": 16,
+   "elapsed_s": 360.0,
+   "advantage": -1.0999999999999999,
+   "n_calls": 18,
+   "n_back_project": 9,
+   "n_move_to": 2,
+   "longest_same_call_run": 6,
+   "reward_terminal": 0.0,
+   "progress_steps_completed": 1,
+   "progress_steps_total": 2
+  },
+  {
+   "suite": "libero_spatial_task",
+   "task": 6,
+   "seed": 13,
+   "attempt": 1,
+   "status": "valid",
+   "reward": 1.2,
+   "failure_kind": null,
+   "turns_used": 16,
+   "requests": 16,
+   "n_records": 16,
+   "elapsed_s": 696.5,
+   "advantage": 1.0999999999999999,
+   "n_calls": 25,
+   "n_back_project": 13,
+   "n_move_to": 5,
+   "longest_same_call_run": 10,
+   "reward_terminal": 1.0,
+   "progress_steps_completed": 2,
+   "progress_steps_total": 2
+  }
+ ]
+}

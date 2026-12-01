@@ -1,0 +1,72 @@
+{
+  "world_size": 2,
+  "samples": 16,
+  "steps": 2,
+  "gate_b": {
+    "samples": 16,
+    "gate_a_bad": 0,
+    "tokens": 15017,
+    "mean_abs_dlogp": 0.01241598191905563,
+    "p99_abs_dlogp": 0.12337970733642578,
+    "max_abs_dlogp": 0.5604816675186157,
+    "frac_ratio_outside_0.8_1.25": 0.0018645535060265034,
+    "prepass_s": 123.4
+  },
+  "history": [
+    {
+      "step": 1,
+      "loss": -0.299557,
+      "entropy": 0.5923,
+      "grad_norm": 0.06932881474494934,
+      "clipfrac": 0.0,
+      "approx_kl": 0.0,
+      "ratio_mean": 1.0,
+      "tis_mean": 0.9998,
+      "weight_sum": 4.0,
+      "denominator": 4.0,
+      "step_s": 144.7
+    },
+    {
+      "step": 2,
+      "loss": 0.300094,
+      "entropy": 0.5419,
+      "grad_norm": 0.030495712533593178,
+      "clipfrac": 0.0001,
+      "approx_kl": -0.000887,
+      "ratio_mean": 1.0012,
+      "tis_mean": 0.9999,
+      "weight_sum": 4.0,
+      "denominator": 4.0,
+      "step_s": 55.3
+    }
+  ],
+  "args": {
+    "samples": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-1/build/samples.jsonl",
+    "model_path": "/mnt/afs/260010023/projects/rl-final-progress/checkpoints/sft-step563",
+    "resume": null,
+    "output_dir": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-1/weights",
+    "ref_files": "/mnt/afs/260010023/projects/rl-final-progress/checkpoints/sft-step563",
+    "mirror_dir": null,
+    "lr": 0.0002,
+    "global_batch": 8,
+    "gpus_per_node": 2,
+    "lora_rank": 8,
+    "previous_policy": "/mnt/afs/260010023/projects/rl-final-progress/runs/reward-mini-20261128-v1/progress/weights",
+    "eps_low": 0.2,
+    "eps_high": 0.28,
+    "dual_clip": 3.0,
+    "tis_cap": 2.0,
+    "max_steps": -1,
+    "no_save": false,
+    "dataloader_workers": 0,
+    "mid_every": 0,
+    "mid_dir": null,
+    "mid_mirror": null,
+    "mid_resume": null,
+    "stop_after_step": 0,
+    "plan": "stride",
+    "tail_batch": "own",
+    "ce_chunk": 256
+  },
+  "normalization": "sum"
+}

@@ -1,0 +1,12 @@
+{
+ "weights": "/mnt/afs/260010023/projects/rl-final-progress/runs/progress2-spatial-v1/round-2/weights",
+ "groups": {
+  "zero_advantage": 3,
+  "trained": 1
+ },
+ "samples": 4,
+ "optimizer_steps": 1,
+ "grad_norms": [
+  0.009923257865011692
+ ]
+}
